@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hashi Solver</title>
+    <meta name="description" content="Type in a Hashi (Bridges) puzzle, 7 × 7 to 11 × 11, and see its bridges drawn in, or try a random one." />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
+    <meta name="theme-color" content="#28343f" />
+  </head>
+  <body>
+    <main class="ps-app">
+      <header class="ps-header">
+        <h1>Hashi Solver</h1>
+        <div class="ps-header__tools">
+          <ps-help>
+            <h2>How to play Hashi</h2>
+            <p>Hashi, short for Hashiwokakero and also sold as Bridges, is a Japanese puzzle about linking islands with bridges.</p>
+            <h3>The board</h3>
+            <p>The board is a grid of water dotted with <b>islands</b>. Each island is a circle with a number from 1 to 8: how many bridges it needs.</p>
+            <h3>The rules</h3>
+            <ul>
+              <li>Bridges run in straight lines, across or down, from one island to another. They never bend or go diagonally.</li>
+              <li>Two islands can be joined by one bridge or two, but no more.</li>
+              <li>Bridges can't cross each other or pass over an island.</li>
+              <li>Every island ends up with exactly as many bridges as its number.</li>
+              <li>All the islands must be joined into one group, so you can walk from any island to any other.</li>
+            </ul>
+            <p>A good puzzle has exactly one answer.</p>
+            <h3>Tips</h3>
+            <ul>
+              <li>Count an island's neighbors. A 4 in a corner with two neighbors needs two bridges to each. An 8 needs two in all four directions.</li>
+              <li>If an island needs just one less than the most it could get, it still gets at least one bridge to every neighbor. A 3 with two neighbors gets one bridge to each, then one more on one side.</li>
+              <li>Keep the whole map joined. Two 1s can never link to each other, and two 2s can't share a double bridge, or they'd be cut off from everything else.</li>
+            </ul>
+          </ps-help>
+          <ps-theme-toggle></ps-theme-toggle>
+        </div>
+      </header>
+      <div class="ps-container ps-panes">
+        <div class="ps-pane">
+          <p class="ps-lead">Tap a square and give it a number to place an island.</p>
+          <div class="board" id="board" aria-label="Hashi board">
+            <svg class="bridges" id="bridges" aria-hidden="true"></svg>
+          </div>
+          <div class="ps-status-bar" id="bar"></div>
+          <p class="ps-sr-only" id="said" aria-live="polite"></p>
+          <p class="ps-hint note" id="note" hidden></p>
+        </div>
+        <div class="ps-pane ps-pane--middle">
+          <div class="ps-keys pad" id="pad" aria-label="Island numbers"></div>
+          <button type="button" class="ps-btn--primary ps-btn--block" id="solve">Solve</button>
+          <p class="ps-hint legend">Or fill in a <button type="button" class="ps-btn--link" id="random">random puzzle</button>.</p>
+          <div class="ps-segmented ps-segmented--block sizes" id="sizes" role="radiogroup" aria-label="Board size">
+            <button type="button" role="radio" data-size="7">7 × 7</button>
+            <button type="button" role="radio" data-size="9">9 × 9</button>
+            <button type="button" role="radio" data-size="11">11 × 11</button>
+          </div>
+          <div class="tools">
+            <button type="button" id="undo">Undo</button>
+            <button type="button" id="clear">Clear</button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
+    <script src="solver.js"></script>
+    <script src="puzzles.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
