@@ -9,7 +9,7 @@ Hashi (Hashiwokakero, also sold as Bridges) is a grid of islands, each with a nu
 5. Or tap *Show one bridge* for just the next one (or pair): the island that settles it is named, and the new bridge is green.
 6. Or fill in a random puzzle, one with exactly one answer.
 
-Undo goes back a step, Clear empties the board, and the puzzle is saved in your browser. Changing size keeps the islands that still fit.
+Undo goes back a step, whether that was Solve, one more bridge shown or a change to the puzzle, Clear empties the board, and the puzzle is saved in your browser. Changing size keeps the islands that still fit.
 
 ## How it works
 
