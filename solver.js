@@ -181,6 +181,51 @@
   }
 
   /**
+   * The next bridge (or pair) to show someone solving a step at a time:
+   * { bridge, why }, or null when all are shown. `shown` and `answer` are lists
+   * of { a, b, n }. It picks one an island settles from there, the soonest found
+   * first, and `why` says how; if there's none, the first one left, and `why` is
+   * empty.
+   */
+  function next(size, cells, shown, answer) {
+    const all = links(size, cells), islands = cells.filter(Boolean).length;
+    const of = (list, l) => list.find((b) => b.a === l.a && b.b === l.b);
+    const lo = all.map((l) => (of(shown, l) || { n: 0 }).n);
+    const hi = all.map((l, k) => {
+      if (lo[k]) return lo[k];
+      // Two 1s joined, or two 2s joined twice, would be cut off from the rest.
+      const most = Math.min(2, cells[l.a], cells[l.b]);
+      return islands > 2 && cells[l.a] === cells[l.b] && cells[l.a] <= 2 ? most - 1 : most;
+    });
+    const where = (i) => `The ${cells[i]} at row ${Math.floor(i / size) + 1}, column ${(i % size) + 1}`;
+    let atLeast = null;
+    for (let changed = true; changed;) {
+      changed = false;
+      all.forEach((l, k) => {
+        if (lo[k]) for (const y of l.cross) if (hi[y]) { hi[y] = 0; changed = true; }
+      });
+      for (let i = 0; i < cells.length; i++) {
+        if (!cells[i]) continue;
+        const mine = [];
+        all.forEach((l, k) => { if (l.a === i || l.b === i) mine.push(k); });
+        const least = mine.reduce((t, k) => t + lo[k], 0), most = mine.reduce((t, k) => t + hi[k], 0);
+        for (const k of mine) {
+          const nLo = Math.max(lo[k], cells[i] - (most - hi[k])), nHi = Math.min(hi[k], cells[i] - (least - lo[k]));
+          if (nLo === lo[k] && nHi === hi[k]) continue;
+          lo[k] = nLo; hi[k] = nHi; changed = true;
+          const bridge = of(answer, all[k]);
+          if (!bridge || of(shown, bridge)) continue;
+          if (nLo === nHi) return { bridge, why: nLo === 2 ? `${where(i)} needs both of these.` : `${where(i)} needs just one this way.` };
+          if (nLo && !atLeast) atLeast = { bridge, why: `${where(i)} needs at least one this way.` };
+        }
+      }
+    }
+    if (atLeast) return atLeast;
+    const bridge = answer.find((b) => !of(shown, b));
+    return bridge ? { bridge, why: "" } : null;
+  }
+
+  /**
    * Islands that can never get what they need, even with two bridges to every
    * island they can see (an 8 at an edge, a 3 that sees one 1). Empty when none.
    */
@@ -196,7 +241,7 @@
     return bad;
   }
 
-  const api = { links, check, solve, solveAll, hopeless, SIZES: [7, 9, 11] };
+  const api = { links, check, solve, solveAll, next, hopeless, SIZES: [7, 9, 11] };
   root.HashiSolver = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

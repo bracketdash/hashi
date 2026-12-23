@@ -145,4 +145,59 @@ section("The random puzzles", () => {
   }
 });
 
+section("A step at a time", () => {
+  // Every puzzle can be shown whole, one step at a time. Then with clues taken out, so there
+  // are several answers: a step that says why must be right in every one that fits what's shown.
+  const start = () => [];
+  const complete = (shown, a) => shown.length === a.length;
+  const has = (list, b) => list.some((x) => x.a === b.a && x.b === b.b && x.n === b.n);
+  const holds = (shown, a) => shown.every((b) => has(a, b));
+  const fresh = (shown, s) => !has(shown, s.bridge);
+  // "At least one this way" says less: only that there's a bridge there.
+  const agrees = (s, a) => (/at least/.test(s.why) ? a.some((x) => x.a === s.bridge.a && x.b === s.bridge.b) : has(a, s.bridge));
+  const add = (shown, s) => [...shown, s.bridge];
+  const read = (n, text) => ({ size: n, cells: board(text) });
+  const answers = (p, limit) => S.solveAll(p.size, p.cells, limit).answers;
+  const step = (p, shown, answer) => S.next(p.size, p.cells, shown, answer);
+  // The same islands with every bridge that fits, one or two at random: often several answers.
+  const thin = (p, rng) => {
+    const cells = p.cells.map(() => 0), built = [];
+    S.links(p.size, p.cells.map((v) => (v ? 2 : 0))).forEach((l, k) => {
+      if (l.cross.some((y) => built.includes(y)) || rng() < 0.15) return;
+      built.push(k);
+      const n = 1 + Math.floor(rng() * 2);
+      cells[l.a] += n;
+      cells[l.b] += n;
+    });
+    return { size: p.size, cells };
+  };
+  let steps = 0, reasoned = 0, ok = true;
+  const walk = (p, all) => {
+    const answer = all[0];
+    let shown = start(p), left = 2000;
+    for (let s; ok && (s = step(p, shown, answer)) && left--;) {
+      steps++;
+      if (s.why) reasoned++;
+      const fits = all.filter((a) => holds(shown, a));
+      const wrong = !fresh(shown, s) || !agrees(s, answer) || (s.why && !fits.every((a) => agrees(s, a)));
+      if (wrong) { ok = false; check("a good step", false, `${S.write ? S.write(p) : p.cells} ${JSON.stringify(s)}`); }
+      shown = add(shown, s);
+    }
+    if (ok && !complete(shown, answer)) { ok = false; check("it ends with the whole answer", false, S.write ? S.write(p) : p.cells); }
+  };
+  for (const n of S.SIZES) for (const text of PUZZLES[n]) walk(read(n, text), answers(read(n, text), 1));
+  check(`every puzzle, to the end: ${steps} steps, ${reasoned} with a reason`, ok && reasoned / steps > 0.6, `${reasoned} of ${steps}`);
+  const rng = Random.seeded(12);
+  let several = 0;
+  for (let t = 0; t < 80; t++) {
+    const n = S.SIZES[t % 3], list = PUZZLES[n];
+    const p = thin(read(n, list[Math.floor(rng() * list.length)]), rng);
+    const all = answers(p, 60);
+    if (all.gaveUp || all.length < 2 || all.length >= 60) continue;
+    several++;
+    walk(p, all);
+  }
+  check(`and ${several} with several answers: no step claims too much`, ok && several >= 10, several);
+});
+
 done();

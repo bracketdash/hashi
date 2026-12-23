@@ -79,6 +79,11 @@
 }
 
 /* The status bar (.ps-status-bar) comes from Playset; here it sits a little lower. */
+/* What the last step showed. */
+.bridges .lines .is-new {
+  stroke: var(--ps-success);
+}
+
 .ps-status-bar {
   margin-top: var(--ps-space-4);
 }
@@ -87,6 +92,18 @@
 .note {
   margin: var(--ps-space-2) 0 0;
   text-align: center;
+}
+
+/* Two lines tall even for one, so the buttons below stay put from step to step. */
+.note:not([hidden]) {
+  min-height: 2lh;
+}
+
+/* Solve, and a step at a time, side by side. */
+.go {
+  display: grid;
+  gap: var(--ps-space-2);
+  grid-template-columns: 1fr 1fr;
 }
 
 /* The number pad: 1 to 8 and erase, in one row. */
@@ -105,7 +122,7 @@
   margin: 0 auto;
 }
 
-#solve {
+.go {
   margin-top: var(--ps-space-4);
 }
 
