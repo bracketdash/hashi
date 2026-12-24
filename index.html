@@ -6,9 +6,9 @@
     <title>Hashi Solver</title>
     <meta name="description" content="Type in a Hashi (Bridges) puzzle, 7 × 7 to 11 × 11, and see its bridges drawn in, or try a random one." />
     <link rel="icon" href="https://bracketdash.github.io/hatchlings/images/egg.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@^1.4/playset.css" />
     <link rel="stylesheet" href="https://bracketdash.github.io/hatchlings/plugs.css" />
-    <link rel="stylesheet" href="styles.css?v=afd6e3db" />
+    <link rel="stylesheet" href="styles.css?v=17ad98e9" />
     <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
     <meta name="theme-color" content="#28343f" />
   </head>
@@ -59,12 +59,16 @@
           <div class="go">
             <button type="button" class="ps-btn--primary" id="solve">Solve</button>
             <button type="button" id="step">Show one bridge</button>
+            <button type="button" id="auto" title="Keep showing bridges until it's solved"></button>
           </div>
           <p class="ps-hint legend">Or fill in a <button type="button" class="ps-btn--link" id="random">random puzzle</button>.</p>
           <div class="ps-segmented ps-segmented--block sizes" id="sizes" role="radiogroup" aria-label="Board size">
             <button type="button" role="radio" data-size="7">7 × 7</button>
             <button type="button" role="radio" data-size="9">9 × 9</button>
             <button type="button" role="radio" data-size="11">11 × 11</button>
+          </div>
+          <div class="ps-options">
+            <label>Auto goes on to another puzzle <span class="ps-switch"><input type="checkbox" id="again" /></span></label>
           </div>
           <div class="ps-row">
             <button type="button" id="undo">Undo</button>
@@ -87,10 +91,11 @@
         </footer>
       </div>
     </main>
-    <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@^1.4/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@^1.4/plugins/utils/playset-utils.js"></script>
+    <script src="https://bracketdash.github.io/hatchlings/speed.js"></script>
     <script src="solver.js?v=4383e330"></script>
     <script src="puzzles.js?v=cf34eb6a"></script>
-    <script src="app.js?v=162059a7"></script>
+    <script src="app.js?v=092f7ba7"></script>
   </body>
 </html>
