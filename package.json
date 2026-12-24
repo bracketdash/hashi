@@ -3,7 +3,8 @@
   "private": true,
   "description": "Type in a Hashi (Bridges) puzzle, 7 × 7 to 11 × 11, and see its bridges drawn in, or try a random one.",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "stamp": "node tools/stamp.js"
   },
   "devDependencies": {
     "playset": "^1.1.2"
