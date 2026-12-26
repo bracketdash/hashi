@@ -1,4 +1,4 @@
-// Hashi Solver checks. Run with: npm test, or node tests/solver.test.js
+// Hashi checks. Run with: npm test, or node tests/solver.test.js
 // The solver is checked against the rules, and against a plain search that
 // tries every bridge count on every link, written here from scratch.
 const { check, eq, section, done } = require("./check.js").suite();

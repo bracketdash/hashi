@@ -1,7 +1,7 @@
 {
   "name": "hashi",
   "private": true,
-  "description": "Type in a Hashi (Bridges) puzzle, 7 × 7 to 11 × 11, and see its bridges drawn in, or try a random one.",
+  "description": "Play Hashi (Bridges), 7 × 7 to 11 × 11, with or without hints, or put in a puzzle to see its answer.",
   "scripts": {
     "test": "node --test",
     "stamp": "node tools/stamp.js"
