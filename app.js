@@ -1,4 +1,4 @@
-/* Hashi: the page. The rules and the solver live in solver.js; play.js has the moves, hints, Auto and saving. */
+/* Hashi: the page. The rules and the solver live in solver.js; Playset.puzzle has the moves, hints, Auto and saving. */
 (() => {
   "use strict";
   const S = window.HashiSolver;
@@ -127,8 +127,8 @@
 
   const at = (i, n) => `row ${Math.floor(i / n) + 1}, column ${(i % n) + 1}`;
 
-  const page = window.PuzzlePage({
-    key: "hashi",
+  const page = Playset.puzzle({
+    storageKey: "hashi",
     most: 2,
     things: "bridges",
     none: "No answer fits these islands.",
